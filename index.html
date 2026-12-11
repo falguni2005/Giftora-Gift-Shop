@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giftora - thoughtful gifts for every special moment.">
+  <title>Giftora | Make Every Moment Memorable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brandSurpriseTrigger" href="#home" aria-label="Giftora home" aria-haspopup="dialog" aria-controls="secretSurpriseModal">
+        <span class="brand-mark">G</span>
+        <span class="brand-copy">
+          <span class="brand-name">Giftora<span>.</span></span>
+          <small>Make Every Moment Memorable.</small>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#gifts">Our Gifts</a>
+        <a href="#personalize">Personalization</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button wishlist-open" type="button" aria-label="Open wishlist">
+          ♡ <span class="wishlist-count">0</span>
+        </button>
+        <button class="icon-button bag-open" id="bagOpenBtn" type="button" aria-label="Open gift bag">
+          <span class="bag-glyph" aria-hidden="true">🛍</span> <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">THOUGHTFUL GIFTS. MEANINGFUL MOMENTS.</p>
+          <h1 id="hero-title">Make every moment <em>memorable.</em></h1>
+          <p class="hero-description">Discover thoughtfully curated gifts and personal touches that make every celebration feel one of a kind.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#gifts">Explore our gifts →</a>
+            <a class="text-link" href="#personalize">Create a personal gift ↗</a>
+          </div>
+          <p class="hero-note">Beautifully wrapped · Made with care · Made to be remembered</p>
+        </div>
+
+        <div class="hero-art" id="heroArt" aria-label="Interactive luxury gift hamper preview">
+          <img
+            src="assets/images/hero-gift-hamper.jpg"
+            alt="Luxury cream-wrapped gift box tied with a satin gold ribbon and brass scissors"
+            class="hero-photo"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <span class="hero-kicker">A LITTLE BOX OF JOY</span>
+
+          <div class="hero-unbox-reveal" id="heroUnboxReveal" aria-live="polite">
+            <span class="reveal-tag">✦ Artisanal Truffles</span>
+            <span class="reveal-tag">✿ Pressed Florals</span>
+            <span class="reveal-tag">✉ Wax-Sealed Note</span>
+          </div>
+
+          <button class="hero-unbox-btn" id="heroUnboxBtn" type="button" aria-pressed="false">
+            <span class="unbox-dot" aria-hidden="true"></span>
+            <span id="heroUnboxText">Peek inside hamper ✦</span>
+          </button>
+
+          <span class="hero-seal" aria-hidden="true">GIFT<br>WITH<br>LOVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise-strip" aria-label="Giftora benefits">
+      <div class="container promise-grid">
+        <div><span class="promise-icon" aria-hidden="true">♧</span><span><strong>Thoughtful picks</strong><small>For every occasion</small></span></div>
+        <div><span class="promise-icon" aria-hidden="true">✧</span><span><strong>Personal touches</strong><small>Made meaningful</small></span></div>
+        <div><span class="promise-icon" aria-hidden="true">♡</span><span><strong>Beautifully wrapped</strong><small>Ready to surprise</small></span></div>
+        <div><span class="promise-icon" aria-hidden="true">☏</span><span><strong>Friendly support</strong><small>Here to help</small></span></div>
+      </div>
+    </section>
+
+    <section class="section gifts-section" id="gifts" aria-labelledby="gifts-title">
+      <div class="container">
+        <div class="section-heading centered reveal-on-scroll">
+          <p class="eyebrow">THE GIFT EDIT</p>
+          <h2 id="gifts-title">Find something <em>thoughtful.</em></h2>
+          <p>Explore our curated collection or let our Gift Finder help you choose.</p>
+        </div>
+
+        <section class="finder-panel reveal-on-scroll" aria-labelledby="finder-title">
+          <div class="finder-intro">
+            <span class="mini-label">A LITTLE HELP, A LOT OF HEART</span>
+            <h3 id="finder-title">Find their kind of <em>happy.</em></h3>
+            <p>Answer three quick questions to see gift ideas ranked for your moment.</p>
+          </div>
+          <form id="giftFinderForm" class="finder-controls">
+            <label>Who are you shopping for?
+              <select id="finderRecipient" required>
+                <option value="">Choose recipient</option>
+                <option>Partner</option>
+                <option>Friend</option>
+                <option>Family</option>
+                <option>Colleague</option>
+                <option>Anyone</option>
+              </select>
+            </label>
+            <label>What's the occasion?
+              <select id="finderOccasion" required>
+                <option value="">Choose occasion</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Wedding</option>
+                <option>Festival</option>
+                <option>Thank You</option>
+                <option>Celebration</option>
+                <option>Just Because</option>
+              </select>
+            </label>
+            <label>What's your budget?
+              <select id="finderBudget" required>
+                <option value="">Choose budget</option>
+                <option value="800">Under ₹800</option>
+                <option value="1200">₹800 – ₹1,200</option>
+                <option value="2000">₹1,201 – ₹2,000</option>
+                <option value="3500">₹2,000+</option>
+              </select>
+            </label>
+            <div class="finder-btn-row">
+              <button class="button button-dark" type="submit">Find my gift ↗</button>
+              <button class="button button-ghost" id="finderReset" type="button" hidden>Reset picks</button>
+            </div>
+          </form>
+          <p class="form-feedback" id="finderFeedback" role="status" aria-live="polite"></p>
+          <div class="finder-preview-strip" id="finderPreviewStrip" hidden aria-live="polite"></div>
+        </section>
+
+        <div class="category-showcase-wrap reveal-on-scroll" aria-labelledby="category-showcase-title">
+          <div class="category-showcase-head">
+            <p class="eyebrow">CURATED COLLECTIONS</p>
+            <h3 id="category-showcase-title">Browse by <em>gift category.</em></h3>
+          </div>
+          <div class="category-showcase" id="categoryShowcase"></div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div>
+            <h3>Our favourites</h3>
+            <p id="resultsCount">Thirteen thoughtful picks across all collections.</p>
+          </div>
+          <div class="catalog-filters">
+            <label class="search-field">
+              <span class="sr-only">Search gifts</span>
+              <input id="productSearch" type="search" placeholder="Search gifts...">
+            </label>
+            <label>
+              <span class="sr-only">Filter by category</span>
+              <select id="categoryFilter">
+                <option value="all">All categories</option>
+                <option value="Birthday">Birthday Hampers</option>
+                <option value="Anniversary">Anniversary Gifts</option>
+                <option value="Chocolate & Flowers">Chocolates &amp; Bouquets</option>
+                <option value="Teddy & Plush">Teddy &amp; Soft Toys</option>
+                <option value="Perfumes & Beauty">Perfumes &amp; Beauty</option>
+                <option value="Watches & Accessories">Watches &amp; Accessories</option>
+                <option value="Thank You">Personalized Photo Frames</option>
+                <option value="Luxury Hampers">Luxury Gift Boxes</option>
+                <option value="Wedding">Wedding Gifts</option>
+                <option value="Corporate">Corporate Gifts</option>
+                <option value="Men's & Women's">Men's &amp; Women's</option>
+                <option value="Festival">Festival Gifts</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">Sort products</span>
+              <select id="sortFilter">
+                <option value="featured">Featured</option>
+                <option value="low-high">Price: low to high</option>
+                <option value="high-low">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="quick-filter-bar" aria-label="Quick category filters">
+          <div class="quick-pills" id="quickFilterPills" role="group" aria-label="Filter by category">
+            <button type="button" class="pill-btn is-active" data-quick-cat="all" aria-pressed="true">All picks</button>
+            <button type="button" class="pill-btn" data-quick-cat="Birthday" aria-pressed="false">Birthday</button>
+            <button type="button" class="pill-btn" data-quick-cat="Anniversary" aria-pressed="false">Anniversary</button>
+            <button type="button" class="pill-btn" data-quick-cat="Chocolate & Flowers" aria-pressed="false">Chocolates &amp; Flowers</button>
+            <button type="button" class="pill-btn" data-quick-cat="Perfumes & Beauty" aria-pressed="false">Perfumes &amp; Beauty</button>
+            <button type="button" class="pill-btn" data-quick-cat="Wedding" aria-pressed="false">Wedding</button>
+            <button type="button" class="pill-btn" data-quick-cat="Festival" aria-pressed="false">Festival</button>
+            <button type="button" class="pill-btn" data-quick-cat="Corporate" aria-pressed="false">Corporate</button>
+          </div>
+          <button type="button" class="pill-btn pill-spotlight" id="surpriseMeBtn">✦ Surprise me</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <p class="empty-state" id="emptyProducts" hidden>No gifts match those filters. Try another search.</p>
+
+        <aside class="tracking-panel reveal-on-scroll" aria-labelledby="tracking-title">
+          <div>
+            <p class="eyebrow">GIFTORA LIVE ORDER TRACKING · DEMO</p>
+            <h3 id="tracking-title">Follow a demo <em>delivery.</em></h3>
+            <p>Enter a sample Order ID to explore our 7-stage delivery timeline, animated demo route map, live courier simulation and downloadable demo invoice.</p>
+          </div>
+          <form id="trackingForm" class="tracking-form" novalidate>
+            <label for="orderId">Order ID (Demo)</label>
+            <div class="tracking-input-row">
+              <input id="orderId" type="text" placeholder="e.g. GFT1024, GFT2048, GFT3096" maxlength="20" autocomplete="off" required>
+              <button class="button button-dark" type="submit">Track order</button>
+            </div>
+            <div class="sample-chip-row">
+              <small>Sample IDs:</small>
+              <button type="button" class="chip-btn" id="sampleOrderBtn" data-sample-order="GFT1024">GFT1024</button>
+              <button type="button" class="chip-btn" data-sample-order="GFT2048">GFT2048</button>
+              <button type="button" class="chip-btn" data-sample-order="GFT3096">GFT3096</button>
+            </div>
+            <div class="sample-chip-row" id="recentOrdersRow" hidden>
+              <small>Your live orders:</small>
+              <div class="recent-orders-chips" id="recentOrdersChips"></div>
+            </div>
+            <p class="form-feedback" id="trackingFeedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="tracking-result" id="trackingResult" hidden aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section personalize-section" id="personalize" aria-labelledby="personalize-title">
+      <div class="container">
+        <div class="section-heading reveal-on-scroll">
+          <p class="eyebrow">MADE PERSONAL</p>
+          <h2 id="personalize-title">A gift that feels like <em>you.</em></h2>
+          <p>Design your wrap, ribbon, wax seal and keepsake note in our interactive studio, then send it straight into your enquiry.</p>
+        </div>
+
+        <div class="personalize-layout">
+          <div class="customizer-card reveal-on-scroll">
+            <div class="preview-stage" id="giftPreview" aria-live="polite">
+              <div class="preview-topbar">
+                <span class="preview-caption">LIVE GIFT STUDIO</span>
+                <div class="preview-topbar-right">
+                  <div class="studio-thumb-chip">
+                    <img id="studioProductThumb" src="assets/images/birthday-hamper.jpg" alt="Selected gift preview" loading="lazy">
+                    <span id="studioProductLabel">Birthday Surprise Box</span>
+                  </div>
+                  <button type="button" class="studio-toggle-btn" id="toggleBoxOpen" aria-pressed="false">Open box lid ✦</button>
+                </div>
+              </div>
+
+              <div class="studio-stage-body">
+                <div class="preview-gift wrap-cream ribbon-gold" id="previewGift" role="button" tabindex="0" aria-label="Toggle open gift box preview">
+                  <div class="preview-lid">
+                    <i></i>
+                    <span class="preview-seal" id="previewSeal" aria-hidden="true">♡</span>
+                  </div>
+                  <div class="preview-inside" aria-hidden="true">
+                    <span class="inside-item">✿</span>
+                    <span class="inside-item">◈</span>
+                    <span class="inside-item">✧</span>
+                  </div>
+                </div>
+
+                <div class="preview-card-note font-serif" id="previewCardNote">
+                  <span class="card-wax-dot" id="cardSealMini" aria-hidden="true">♡</span>
+                  <p class="preview-name" id="previewName">A gift for someone special</p>
+                  <p class="preview-message" id="previewMessage">A little something, wrapped with love.</p>
+                </div>
+              </div>
+              <span class="preview-spec-line" id="previewSpecLine">Cream wrap · Gold ribbon · ♡ seal</span>
+            </div>
+
+            <form id="customizerForm" class="customizer-controls">
+              <div class="customizer-row-2">
+                <label for="customProduct">Choose a gift
+                  <select id="customProduct">
+                    <option value="birthday-box">Birthday Surprise Box</option>
+                    <option value="anniversary-hamper">Anniversary Hamper</option>
+                    <option value="chocolate-bouquet">Artisan Truffle &amp; Floral Box</option>
+                    <option value="teddy-cuddle-set">Cuddle Bear Keepsake</option>
+                    <option value="perfume-beauty-set">Oud &amp; Velvet Beauty Set</option>
+                    <option value="watch-accessory-set">Heritage Leather Timepiece</option>
+                    <option value="photo-frame">Personalized Photo Frame</option>
+                    <option value="luxury-hamper">Signature Luxury Hamper</option>
+                    <option value="wedding-keepsake">Bridal Keepsake Trunk</option>
+                    <option value="corporate-box">Corporate Gift Box</option>
+                    <option value="mens-signature-set">Gentleman's Signature Edit</option>
+                    <option value="womens-elegance-set">Rose Gold Jewellery Edit</option>
+                    <option value="festival-diya-hamper">Festive Diya &amp; Mithai Box</option>
+                  </select>
+                </label>
+                <label for="cardFont">Note style
+                  <select id="cardFont">
+                    <option value="serif">Classic Serif</option>
+                    <option value="script">Handwritten Script</option>
+                    <option value="sans">Modern Minimal</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="customizer-row-2">
+                <fieldset>
+                  <legend>Wrapping colour</legend>
+                  <div class="swatches">
+                    <label><input type="radio" name="wrapColor" value="cream" checked><span class="swatch swatch-cream"></span><span class="sr-only">Cream</span></label>
+                    <label><input type="radio" name="wrapColor" value="rose"><span class="swatch swatch-rose"></span><span class="sr-only">Rose</span></label>
+                    <label><input type="radio" name="wrapColor" value="sage"><span class="swatch swatch-sage"></span><span class="sr-only">Sage</span></label>
+                    <label><input type="radio" name="wrapColor" value="brown"><span class="swatch swatch-brown"></span><span class="sr-only">Brown</span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Ribbon &amp; wax seal</legend>
+                  <div class="studio-mini-controls">
+                    <div class="swatches" aria-label="Ribbon colour">
+                      <label><input type="radio" name="ribbonColor" value="gold" checked><span class="swatch swatch-gold"></span><span class="sr-only">Gold ribbon</span></label>
+                      <label><input type="radio" name="ribbonColor" value="brown"><span class="swatch swatch-brown"></span><span class="sr-only">Velvet brown ribbon</span></label>
+                      <label><input type="radio" name="ribbonColor" value="rose"><span class="swatch swatch-rose"></span><span class="sr-only">Blush ribbon</span></label>
+                    </div>
+                    <div class="seal-picks" role="group" aria-label="Wax seal icon">
+                      <button type="button" class="seal-btn is-active" data-seal="♡" aria-pressed="true">♡</button>
+                      <button type="button" class="seal-btn" data-seal="✦" aria-pressed="false">✦</button>
+                      <button type="button" class="seal-btn" data-seal="✿" aria-pressed="false">✿</button>
+                      <button type="button" class="seal-btn" data-seal="G" aria-pressed="false">G</button>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <label for="recipientName">Recipient's name
+                <input id="recipientName" type="text" maxlength="28" placeholder="e.g. Aditi">
+              </label>
+
+              <div>
+                <div class="label-with-counter">
+                  <label for="giftMessage">Gift message</label>
+                  <span class="char-counter" id="messageCharCount">0 / 100</span>
+                </div>
+                <textarea id="giftMessage" rows="3" maxlength="100" placeholder="Write a little note..."></textarea>
+                <div class="note-chips" aria-label="Quick message ideas">
+                  <button type="button" class="chip-btn note-chip" data-note="Wishing you the brightest birthday filled with joy!">Happy Birthday</button>
+                  <button type="button" class="chip-btn note-chip" data-note="Here's to every chapter we've shared — and all the ones ahead.">Anniversary</button>
+                  <button type="button" class="chip-btn note-chip" data-note="So grateful for everything you do. Thank you!">Thank You</button>
+                  <button type="button" class="chip-btn note-chip" data-note="Just a little surprise to make you smile today.">Just Because</button>
+                </div>
+              </div>
+
+              <div class="studio-actions">
+                <button type="button" class="button button-dark" id="syncToEnquiry">Apply design to enquiry ↗</button>
+                <button type="button" class="button button-ghost" id="downloadCardBtn">Download keepsake card ↓</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="enquiry-card reveal-on-scroll">
+            <p class="eyebrow">TELL US WHAT YOU HAVE IN MIND</p>
+            <h3>Let's create something <em>special.</em></h3>
+            <div class="synced-banner" id="syncedCustomBadge" hidden>
+              <span>✦ Custom studio design attached</span>
+              <button type="button" class="chip-btn" id="clearSyncedBadge">Clear</button>
+            </div>
+            <form id="enquiryForm" novalidate>
+              <div class="form-row">
+                <label for="fullName">Full name <span>*</span>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+                </label>
+                <label for="email">Email address <span>*</span>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="phone">Phone number <span>*</span>
+                  <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required>
+                </label>
+                <label for="giftCategory">Gift category <span>*</span>
+                  <select id="giftCategory" name="giftCategory" required>
+                    <option value="">Select category</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Personalized</option>
+                    <option>Corporate</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="occasion">Occasion <span>*</span>
+                  <select id="occasion" name="occasion" required>
+                    <option value="">Select occasion</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Thank You</option>
+                    <option>Celebration</option>
+                    <option>Just Because</option>
+                  </select>
+                </label>
+                <label for="budget">Approximate budget <span>*</span>
+                  <select id="budget" name="budget" required>
+                    <option value="">Select budget</option>
+                    <option>Under ₹600</option>
+                    <option>₹600 – ₹1,000</option>
+                    <option>₹1,001 – ₹1,500</option>
+                    <option>₹1,500+</option>
+                  </select>
+                </label>
+              </div>
+              <label for="enquiryMessage">Personalization message <span>*</span>
+                <textarea id="enquiryMessage" name="message" rows="4" required placeholder="Tell us about the gift you have in mind..."></textarea>
+              </label>
+              <p class="form-feedback" id="enquiryFeedback" role="status" aria-live="polite"></p>
+              <button class="button button-dark button-wide" type="submit">Submit demo enquiry ↗</button>
+              <small class="privacy-note">Demo project: valid enquiries are stored in the local SQLite database on the server.</small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="occasion-section">
+      <div class="container occasion-grid">
+        <div class="reveal-on-scroll">
+          <p class="eyebrow">NEVER MISS A MOMENT</p>
+          <h2>Remember the dates that <em>matter.</em></h2>
+          <p>Save birthdays, anniversaries and other special dates. Each reminder tracks the live countdown and lets you jump straight to matching gifts.</p>
+          <div class="occasion-presets" aria-label="Quick occasion presets">
+            <span>Quick fill:</span>
+            <button type="button" class="chip-btn occasion-chip" data-occasion="Mom's Birthday">Mom's Birthday</button>
+            <button type="button" class="chip-btn occasion-chip" data-occasion="Our Anniversary">Our Anniversary</button>
+            <button type="button" class="chip-btn occasion-chip" data-occasion="Best Friend's Day">Friend's Birthday</button>
+          </div>
+        </div>
+        <form id="occasionForm" class="occasion-form reveal-on-scroll">
+          <label for="occasionLabel">Occasion name
+            <input id="occasionLabel" type="text" placeholder="e.g. Mom's birthday" required>
+          </label>
+          <label for="occasionDate">Date
+            <input id="occasionDate" type="date" required>
+          </label>
+          <button class="button button-dark" type="submit">Add reminder</button>
+          <p id="occasionFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          <small class="privacy-note">Demo only: reminders are stored in SQLite. This prototype does not send push notifications or emails.</small>
+          <ul id="occasionList" class="occasion-list" aria-live="polite" aria-label="Saved occasion reminders"></ul>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">HERE FOR THE LITTLE DETAILS</p>
+          <h2 id="contact-title">Let's make it <em>meaningful.</em></h2>
+          <p>Have a question about a gift idea? Use our personalization enquiry form and we'll show a demo confirmation.</p>
+        </div>
+        <a class="button button-light" href="#personalize">Start an enquiry ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#home">
+          <span class="brand-mark">G</span>
+          <span class="brand-copy">
+            <span class="brand-name">Giftora<span>.</span></span>
+            <small>Make Every Moment Memorable.</small>
+          </span>
+        </a>
+        <p class="footer-note">Thoughtful gifts for life's lovely moments.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#gifts">Our Gifts</a>
+        <a href="#personalize">Personalization</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>Get a little inspiration for your next special moment.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <p id="newsletterFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Giftora. Fictional demonstration business.</span>
+      <span>Crafted with ♡ for your special moments.</span>
+    </div>
+  </footer>
+
+  <dialog class="wishlist-dialog" id="wishlistDialog" aria-labelledby="wishlistTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">SAVED WITH LOVE</p>
+        <h2 id="wishlistTitle">Your wishlist</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close wishlist">×</button>
+    </div>
+    <div id="wishlistItems" class="wishlist-items">
+      <p>Your wishlist is waiting for a favourite.</p>
+    </div>
+    <div class="dialog-footer-actions" id="wishlistFooterActions" hidden>
+      <button type="button" class="button button-dark button-wide" id="wishlistToBagBtn">Move all to Gift Bag 🛍</button>
+    </div>
+  </dialog>
+
+  <dialog class="bag-dialog" id="bagDialog" aria-labelledby="bagTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">CURATED SELECTION</p>
+        <h2 id="bagTitle">Your gift bag</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close gift bag">×</button>
+    </div>
+    <div class="bag-perk-bar">
+      <p id="bagPerkText">Add ₹1,500+ for complimentary signature ribbon &amp; wax seal</p>
+      <div class="perk-track"><div class="perk-fill" id="bagPerkFill"></div></div>
+    </div>
+    <div id="bagItems" class="wishlist-items">
+      <p>Your gift bag is empty. Explore our gifts to build a bundle.</p>
+    </div>
+    <div class="bag-summary" id="bagSummary" hidden>
+      <div class="bag-total-row">
+        <span>Estimated total</span>
+        <strong id="bagTotal">₹0</strong>
+      </div>
+      <div class="bag-checkout-fields">
+        <label for="bagRecipientName">Recipient name (optional)
+          <input id="bagRecipientName" type="text" maxlength="60" placeholder="e.g. Aditi">
+        </label>
+        <label for="bagOrderNote">Card note (optional)
+          <input id="bagOrderNote" type="text" maxlength="120" placeholder="e.g. Happy Birthday! Wrapped with love.">
+        </label>
+      </div>
+      <div class="bag-action-buttons">
+        <button type="button" class="button button-gold button-wide" id="placeDemoOrderBtn">Place Live Demo Order →</button>
+        <button type="button" class="button button-ghost button-wide" id="bagToEnquiryBtn">Send bag to enquiry ↗</button>
+      </div>
+      <small class="privacy-note">Demo checkout: creates a live tracked order in SQLite, clears your gift bag, and starts real-time order updates. No payment is charged.</small>
+    </div>
+  </dialog>
+
+  <dialog class="quickview-dialog" id="productQuickDialog" aria-labelledby="quickViewTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="quickViewCategory">CURATED GIFT</p>
+        <h2 id="quickViewTitle">Gift Details</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close gift details">×</button>
+    </div>
+    <div class="quickview-media">
+      <img id="quickViewImg" src="assets/images/fallback-gift.jpg" alt="Selected gift photograph" decoding="async">
+    </div>
+    <p class="quickview-desc" id="quickViewDesc"></p>
+    <div class="quickview-box">
+      <h3>What's inside this box</h3>
+      <ul class="quickview-contents" id="quickViewContents"></ul>
+    </div>
+    <div class="quickview-meta">
+      <strong id="quickViewPrice">₹0</strong>
+      <span id="quickViewLead">Wrapped to order · Ships in 24 hrs (demo)</span>
+    </div>
+    <div class="quickview-actions">
+      <button type="button" class="button button-dark" id="quickViewAddBag">Add to gift bag 🛍</button>
+      <button type="button" class="button button-ghost" id="quickViewCustomize">Open in studio ✦</button>
+    </div>
+  </dialog>
+
+  <dialog class="customize-dialog" id="customizeDialog" aria-labelledby="customizeDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2 id="customizeDialogTitle">Personalize this gift</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close customization">×</button>
+    </div>
+    <div class="customize-dialog-preview">
+      <img id="customizeDialogImg" src="assets/images/fallback-gift.jpg" alt="Selected gift thumbnail" decoding="async">
+      <p id="customizeDialogProduct"></p>
+    </div>
+    <a class="button button-dark button-wide" href="#personalize" id="goCustomize">Open live customizer ↗</a>
+  </dialog>
+
+  <div class="secret-modal" id="secretSurpriseModal" role="dialog" aria-modal="true" aria-labelledby="secretSurpriseTitle" hidden>
+    <div class="secret-modal-backdrop" data-close-surprise></div>
+    <div class="secret-modal-card" role="document">
+      <button class="dialog-close secret-close-btn" id="closeSurpriseBtn" type="button" aria-label="Close Giftora Secret Surprise">×</button>
+
+      <div class="secret-modal-header">
+        <p class="eyebrow">GIFTORA SECRET SURPRISE</p>
+        <h2 id="secretSurpriseTitle">A Little Surprise Just for You! ✨</h2>
+        <p class="secret-subtitle">You found our hidden atelier box — tap below to unwrap a thoughtful treat.</p>
+      </div>
+
+      <div class="secret-stage" id="secretStage">
+        <div class="secret-glow" aria-hidden="true"></div>
+        <span class="secret-spark s1" aria-hidden="true">✦</span>
+        <span class="secret-spark s2" aria-hidden="true">✧</span>
+        <span class="secret-spark s3" aria-hidden="true">✨</span>
+        <span class="secret-spark s4" aria-hidden="true">✦</span>
+        <span class="secret-spark s5" aria-hidden="true">✧</span>
+
+        <div class="mystery-box" id="secretMysteryBox" aria-hidden="true">
+          <div class="mystery-lid">
+            <span class="mystery-bow"></span>
+          </div>
+          <div class="mystery-body">
+            <span class="mystery-seal">G</span>
+          </div>
+        </div>
+
+        <button class="button button-gold secret-open-btn" id="openSurpriseBtn" type="button">
+          Open Your Surprise ✨
+        </button>
+      </div>
+
+      <div class="surprise-reveal" id="surpriseRevealCard" hidden aria-live="polite">
+        <div class="surprise-media">
+          <img id="surprisePhoto" src="assets/images/fallback-gift.jpg" alt="Giftora surprise gift" decoding="async">
+          <span class="surprise-tag" id="surpriseBadge">SECRET PICK</span>
+        </div>
+        <div class="surprise-details">
+          <h3 id="surpriseHeading">Your Surprise</h3>
+          <p id="surpriseCopy"></p>
+          <div class="surprise-highlight" id="surpriseHighlightBox" hidden></div>
+          <div class="surprise-actions">
+            <button class="button button-dark" id="anotherSurpriseBtn" type="button">Reveal Another Surprise ✦</button>
+            <button class="button button-ghost" id="exploreSurpriseGiftsBtn" type="button">Explore Gifts →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
